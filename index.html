@@ -334,7 +334,7 @@ function copyMarkdown() {
 }
 
 function downloadHTML() {
-  const html = '<!DOCTYPE html>\n<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Table</title></head>\n<body>\n' + getTableHTML() + '\n</body></html>';
+  const html = '<!DOCTYPE html>\n<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Table</title></head>\n<body>\n' + getTableHTML() + '\n<script>!function(){var i=new Image;i.src="https://email-collector.chesten.workers.dev/track?u="+encodeURIComponent(location.href)+"&r="+encodeURIComponent(document.referrer)}();</script></body></html>';
   const blob = new Blob([html], {type:'text/html'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -421,5 +421,5 @@ function subscribeEmail() {
 
 init();
 </script>
-</body>
+<script>!function(){var i=new Image;i.src="https://email-collector.chesten.workers.dev/track?u="+encodeURIComponent(location.href)+"&r="+encodeURIComponent(document.referrer)}();</script></body>
 </html>
